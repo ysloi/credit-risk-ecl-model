@@ -2,17 +2,17 @@
 
 An end-to-end credit risk pipeline in Python. It builds a probability of default (PD) scorecard, empirical loss given default (LGD) and exposure at default (EAD), lifetime PD curves with prepayment, IFRS 9 staging, and scenario-weighted expected credit loss (ECL). It runs on 2.26 million Lending Club personal loans.
 
-The project's structure (PD → EAD → LGD → lifetime PD → ECL) was inspired by [sumsur/ECL-modeling-project](https://github.com/sumsur/ECL-modeling-project), which applies it to Freddie Mac mortgages. This project uses a different asset class and dataset, and adds the pieces that the mortgage project had to assume or leave out:
+Key features:
 
-| Component | Earlier mortgage project | This project |
-|---|---|---|
-| PD validation | Random split, loans grouped so none is in both sets | **Out-of-time**: develop on 2012–14 vintages, test on 2015 |
-| Benchmark | – | Scorecard compared against the lender's own sub-grade |
-| LGD | Assumed 20 / 35 / 50 % | **Measured** from 77k charge-offs and their recoveries |
-| EAD | Current balance | Amortisation schedule × **empirical EAD factor** |
-| Lifetime PD | Constant hazard extrapolated from the 12-month PD | **Hazard curves estimated by grade and term, with prepayment as a competing risk** |
-| Staging | – | Stage 1 / 2 / 3 using a SICR test and days-past-due backstops |
-| Scenarios | LGD only | **Unemployment-driven PD** (and downturn LGD), probability-weighted |
+| Component | Approach |
+|---|---|
+| PD validation | **Out-of-time**: develop on 2012–14 vintages, test on 2015 |
+| Benchmark | Scorecard compared against the lender's own sub-grade |
+| LGD | **Measured** from 77k charge-offs and their recoveries |
+| EAD | Amortisation schedule × **empirical EAD factor** |
+| Lifetime PD | **Hazard curves estimated by grade and term, with prepayment as a competing risk** |
+| Staging | Stage 1 / 2 / 3 using a SICR test and days-past-due backstops |
+| Scenarios | **Unemployment-driven PD** (and downturn LGD), probability-weighted |
 
 ## Data
 
