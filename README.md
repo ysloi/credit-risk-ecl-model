@@ -1,6 +1,6 @@
 # IFRS 9 Expected Credit Loss for an Unsecured Consumer Loan Book (Lending Club 2007–2018)
 
-An end-to-end credit risk pipeline in Python. It builds a probability of default (PD) scorecard, empirical loss given default (LGD) and exposure at default (EAD), lifetime PD curves with prepayment, IFRS 9 staging, and scenario-weighted expected credit loss (ECL). It runs on 2.26 million Lending Club personal loans.
+This is an end-to-end credit risk pipeline in Python. It builds a probability of default (PD) scorecard, empirical loss given default (LGD) and exposure at default (EAD), lifetime PD curves with prepayment, IFRS 9 staging, and scenario-weighted expected credit loss (ECL). It runs on 2.26 million Lending Club personal loans.
 
 Key features:
 
@@ -202,7 +202,7 @@ Coverage rises steadily from 4.0% for grade A to 18.7% for grade G.
 
 1. **Snapshot data:** month of default and prepayment are inferred from the last payment date, and there is no monthly roll-rate history. With monthly performance data, the delinquency floors could be replaced by an estimated transition matrix.
 2. **Macro elasticity:** it comes from an external benchmark because the sample has no recession. A natural extension is to estimate it on a lender or dataset that spans 2008–2010.
-3. **Out-of-time test of ECL:** the PD model is validated out of time, but ECL itself is not backtested. One approach: rebuild the portfolio as of an earlier date (for example March 2016) and compare its predicted 12-month losses with what actually happened.
-4. **Refreshed FICO for SICR:** the scorecard was trained on origination FICO, so rescoring with refreshed FICO is an approximation.
-5. **EIR:** the contract rate stands in for the EIR; origination fees are ignored.
-6. **Model choice:** a gradient-boosting challenger model with SHAP explanations could be compared against the scorecard.
+3. **Out-of-time test of ECL:** the PD model is validated out of time, but ECL itself is not backtested. One approach: rebuild the portfolio as of an earlier date (for example March 2016) and compare its predicted 12-month losses with what actually happened. The reason why it was not done here is because the data only records each loan's status at March 2019 and recoveries were still incomplete, so a backtest could only approximate staging, would understate realised losses, and could test only 12-month ECL, not lifetime ECL.
+5. **Refreshed FICO for SICR:** the scorecard was trained on origination FICO, so rescoring with refreshed FICO is an approximation.
+6. **EIR:** the contract rate stands in for the EIR; origination fees are ignored.
+7. **Model choice:** a gradient-boosting challenger model with SHAP explanations could be compared against the scorecard. Gradient boosting builds a prediction from many small decision trees, each correcting the previous ones' errors, which can capture patterns a scorecard misses but is harder to explain.
